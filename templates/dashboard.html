@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Dashboard</title>
+    <!-- keep auth.css for base variables -->
+    <link rel="stylesheet" href="/static/css/auth.css" />
+    <link rel="stylesheet" href="/static/css/dashboard.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar__left">
+        <a class="brand" href="/dashboard" aria-label="Home">
+          <span class="brand__dot" aria-hidden="true"></span>
+          <span class="brand__text">collab</span>
+        </a>
+      </div>
+
+      <div class="topbar__center">
+        <div class="search">
+          <span class="search__icon" aria-hidden="true">⌕</span>
+          <input class="search__input" type="search" placeholder="Find anything" />
+        </div>
+      </div>
+
+      <div class="topbar__right">
+        <button class="iconbtn" type="button" title="Create">＋</button>
+        <button class="pill" id="logoutBtn" type="button">Logout</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="feed">
+        <div id="msg" class="notice" role="status" aria-live="polite"></div>
+
+        <article class="post" id="summaryCard" hidden>
+          <div class="post__meta">
+            <span class="sub">Overview</span>
+            <span class="sep">•</span>
+            <span class="muted">Your workspace</span>
+          </div>
+          <h2 class="post__title">Dashboard Summary</h2>
+          <div class="post__media">
+            <div class="mockcard">
+              <div class="mockcard__grid">
+                <div class="mocktile">
+                  <div class="mocktile__k">Projects</div>
+                  <div class="mocktile__v" id="sumProjects">—</div>
+                </div>
+                <div class="mocktile">
+                  <div class="mocktile__k">Open milestones</div>
+                  <div class="mocktile__v" id="sumOpenMilestones">—</div>
+                </div>
+                <div class="mocktile mocktile--wide">
+                  <div class="mocktile__k">Unread notifications</div>
+                  <div class="mocktile__v" id="sumUnread">—</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- NEW: real feed from /feed -->
+        <div id="feedList">
+          <!-- filled by JS -->
+        </div>
+      </section>
+
+      <aside class="sidebar">
+        <section class="panel">
+          <div class="panel__title">Profile</div>
+          <div class="kv">
+            <div class="kv__row">
+              <div class="kv__k">Name</div>
+              <div class="kv__v" id="pName">—</div>
+            </div>
+            <div class="kv__row">
+              <div class="kv__k">Email</div>
+              <div class="kv__v" id="pEmail">—</div>
+            </div>
+            <div class="kv__row">
+              <div class="kv__k">University</div>
+              <div class="kv__v" id="pUniversity">—</div>
+            </div>
+            <div class="kv__row">
+              <div class="kv__k">Verified</div>
+              <div class="kv__v" id="pVerified">—</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel__title">Recent projects</div>
+          <div class="stack" id="recentProjects">
+            <!-- filled by JS -->
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel__title">Recent milestones</div>
+          <div class="stack" id="recentMilestones">
+            <!-- filled by JS -->
+          </div>
+        </section>
+      </aside>
+    </main>
+
+    <script src="/static/js/dashboard.js"></script>
+  </body>
+</html>
